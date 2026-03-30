@@ -65,6 +65,60 @@ npm run tauri dev
 npm run tauri build
 ```
 
+### Building a macOS .dmg
+
+A `.dmg` installer is the standard way to distribute a macOS desktop app.
+
+#### Prerequisites
+
+1. **macOS machine** — Tauri builds macOS apps on macOS only (no cross-compilation).
+2. **Xcode Command Line Tools:**
+   ```bash
+   xcode-select --install
+   ```
+3. **Rust** (via rustup):
+   ```bash
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+   source ~/.cargo/env
+   ```
+4. **Node.js 18+** — install via [nodejs.org](https://nodejs.org) or `brew install node`
+5. **npm dependencies:**
+   ```bash
+   npm install
+   ```
+
+#### Build
+
+```bash
+npm run tauri build
+```
+
+Tauri will automatically produce both an `.app` bundle and a `.dmg` installer. After the build completes, find them at:
+
+```
+src-tauri/target/release/bundle/macos/TloadDback.app
+src-tauri/target/release/bundle/dmg/TloadDback_*.dmg
+```
+
+#### Install
+
+Double-click the `.dmg` file, drag `TloadDback.app` to your Applications folder, and launch it from there.
+
+#### Code Signing (optional, recommended)
+
+Without signing, macOS Gatekeeper will warn users on first launch. To bypass for local/research use:
+```bash
+# Right-click the .app → Open → Open anyway
+# Or via terminal:
+xattr -dr com.apple.quarantine /Applications/TloadDback.app
+```
+
+For full distribution, enroll in the [Apple Developer Program](https://developer.apple.com/programs/) and add your credentials to `src-tauri/tauri.conf.json` under `bundle.macOS`.
+
+#### First-launch note
+
+macOS may block the app the first time because it's unsigned. Go to **System Settings → Privacy & Security** and click **"Open Anyway"** after attempting to launch.
+
 ## Output Files
 
 Results are saved to `~/Documents/TloadDback_Results/`:
